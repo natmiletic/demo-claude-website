@@ -1,0 +1,204 @@
+/* ============================================ */
+/* GLOBAL RESETS & BASE                         */
+/* ============================================ */
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ============================================ */
+/* SCROLL-LINE ANIMATION (Hero indicator)       */
+/* ============================================ */
+@keyframes scrollDown {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(300%); }
+}
+
+.scroll-line {
+  animation: scrollDown 1.8s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+}
+
+/* ============================================ */
+/* TYPEWRITER CURSOR BLINK                      */
+/* ============================================ */
+@keyframes cursorBlink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+#typewriter-cursor {
+  animation: cursorBlink 0.8s ease-in-out infinite;
+}
+
+/* ============================================ */
+/* NAVBAR STATES                                */
+/* ============================================ */
+#navbar {
+  transition: background-color 0.5s ease, border-color 0.5s ease, box-shadow 0.5s ease;
+}
+
+#navbar.scrolled {
+  background-color: rgba(242, 240, 233, 0.6);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid rgba(26, 26, 26, 0.08);
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.06);
+}
+
+#navbar.scrolled .nav-logo {
+  color: #1A1A1A;
+}
+
+#navbar.scrolled .nav-link {
+  color: rgba(26, 26, 26, 0.6);
+}
+
+#navbar.scrolled .nav-link:hover {
+  color: #1A1A1A;
+}
+
+#navbar.scrolled .nav-cta {
+  background-color: #CC5833;
+  color: #F2F0E9;
+}
+
+#navbar.scrolled .hamburger-line {
+  background-color: #1A1A1A;
+}
+
+/* Hamburger open state */
+#navbar.menu-open .hamburger-top {
+  transform: rotate(45deg) translateY(0);
+}
+#navbar.menu-open .hamburger-mid {
+  opacity: 0;
+}
+#navbar.menu-open .hamburger-bot {
+  transform: rotate(-45deg) translateY(0);
+}
+
+/* ============================================ */
+/* LASER LINE ANIMATION (Protocol Card 2)       */
+/* ============================================ */
+@keyframes laserScan {
+  0% { top: 0; }
+  100% { top: 100%; }
+}
+
+#laser-line {
+  animation: laserScan 4s ease-in-out infinite alternate;
+}
+
+/* ============================================ */
+/* LASER GRID DOTS                              */
+/* ============================================ */
+#laser-grid {
+  background-image: radial-gradient(circle, rgba(242, 240, 233, 0.4) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+/* ============================================ */
+/* EKG WAVEFORM ANIMATION                       */
+/* ============================================ */
+#ekg-path {
+  stroke-dasharray: 1200;
+  stroke-dashoffset: 1200;
+  animation: ekgDraw 3s ease-in-out infinite;
+}
+
+@keyframes ekgDraw {
+  0% { stroke-dashoffset: 1200; }
+  50% { stroke-dashoffset: 0; }
+  100% { stroke-dashoffset: -1200; }
+}
+
+/* ============================================ */
+/* PROTOCOL CARD STACKING                       */
+/* ============================================ */
+.protocol-card {
+  will-change: transform, filter, opacity;
+}
+
+/* ============================================ */
+/* FEATURE CARDS HOVER                          */
+/* ============================================ */
+.feature-card {
+  transition: transform 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94), box-shadow 0.4s ease;
+}
+
+.feature-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.08);
+}
+
+/* ============================================ */
+/* PRICING CARDS HOVER                          */
+/* ============================================ */
+.pricing-card {
+  transition: transform 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94), box-shadow 0.4s ease;
+}
+
+.pricing-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.08);
+}
+
+/* ============================================ */
+/* SCHEDULER DAY ACTIVE STATE                   */
+/* ============================================ */
+.scheduler-day.active {
+  background-color: rgba(204, 88, 51, 0.15);
+  border-color: #CC5833;
+}
+
+.scheduler-day.active span {
+  color: #CC5833;
+  font-weight: 600;
+}
+
+/* ============================================ */
+/* SCHEDULER SAVE ACTIVE STATE                  */
+/* ============================================ */
+#scheduler-save.active {
+  background-color: rgba(204, 88, 51, 0.15);
+  color: #CC5833;
+}
+
+/* ============================================ */
+/* PHILOSOPHY WORD SPANS                        */
+/* ============================================ */
+.word {
+  display: inline-block;
+  overflow: hidden;
+}
+
+.word-inner {
+  display: inline-block;
+}
+
+/* ============================================ */
+/* RESPONSIVE OVERRIDES                         */
+/* ============================================ */
+@media (max-width: 768px) {
+  .protocol-card {
+    min-height: 60vh;
+  }
+}
+
+/* ============================================ */
+/* SELECTION STYLE                              */
+/* ============================================ */
+::selection {
+  background-color: rgba(204, 88, 51, 0.2);
+  color: #1A1A1A;
+}

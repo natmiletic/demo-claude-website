@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Forma — Precision Digital Experiences</title>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS Play CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            moss: '#2E4036',
+            clay: '#CC5833',
+            cream: '#F2F0E9',
+            charcoal: '#1A1A1A',
+          },
+          fontFamily: {
+            heading: ['"Plus Jakarta Sans"', 'sans-serif'],
+            outfit: ['"Outfit"', 'sans-serif'],
+            drama: ['"Cormorant Garamond"', 'serif'],
+            mono: ['"IBM Plex Mono"', 'monospace'],
+          },
+          borderRadius: {
+            '2xl-plus': '2rem',
+            '3xl-plus': '3rem',
+            '4xl-plus': '4rem',
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- GSAP + ScrollTrigger -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+  <!-- Custom Styles -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-cream text-charcoal font-heading antialiased overflow-x-hidden">
+
+  <!-- ============================================ -->
+  <!-- NOISE OVERLAY -->
+  <!-- ============================================ -->
+  <svg class="fixed inset-0 w-full h-full pointer-events-none z-[9999]" style="opacity: 0.05;">
+    <filter id="noiseFilter">
+      <feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="3" stitchTiles="stitch"/>
+    </filter>
+    <rect width="100%" height="100%" filter="url(#noiseFilter)"/>
+  </svg>
+
+  <!-- ============================================ -->
+  <!-- NAVBAR — "The Floating Island" -->
+  <!-- ============================================ -->
+  <nav id="navbar" class="fixed top-6 left-1/2 -translate-x-1/2 z-50 px-3 py-2.5 rounded-full transition-all duration-500 ease-out w-[92%] max-w-4xl">
+    <div class="flex items-center justify-between">
+      <!-- Logo -->
+      <a href="#" class="nav-logo text-cream font-outfit font-bold text-lg tracking-tight pl-3 transition-colors duration-500">
+        Forma
+      </a>
+
+      <!-- Desktop Links -->
+      <div class="hidden md:flex items-center gap-8">
+        <a href="#features" class="nav-link text-cream/70 text-sm font-medium tracking-wide hover:-translate-y-px transition-all duration-300">Features</a>
+        <a href="#philosophy" class="nav-link text-cream/70 text-sm font-medium tracking-wide hover:-translate-y-px transition-all duration-300">Philosophy</a>
+        <a href="#protocol" class="nav-link text-cream/70 text-sm font-medium tracking-wide hover:-translate-y-px transition-all duration-300">Process</a>
+        <a href="#pricing" class="nav-link text-cream/70 text-sm font-medium tracking-wide hover:-translate-y-px transition-all duration-300">Pricing</a>
+      </div>
+
+      <!-- Desktop CTA -->
+      <a href="#pricing" class="nav-cta hidden md:inline-flex items-center gap-2 bg-clay text-cream text-sm font-semibold px-5 py-2.5 rounded-full overflow-hidden relative group transition-transform duration-300 hover:scale-[1.03]" style="transition-timing-function: cubic-bezier(0.25, 0.46, 0.45, 0.94);">
+        <span class="relative z-10">Book a Consultation</span>
+        <span class="absolute inset-0 bg-charcoal translate-y-full group-hover:translate-y-0 transition-transform duration-500 ease-out"></span>
+      </a>
+
+      <!-- Mobile Hamburger -->
+      <button id="menu-toggle" class="md:hidden relative w-10 h-10 flex items-center justify-center" aria-label="Toggle menu">
+        <span class="hamburger-line hamburger-top nav-link bg-cream block absolute w-5 h-[2px] transition-all duration-300 -translate-y-1.5"></span>
+        <span class="hamburger-line hamburger-mid nav-link bg-cream block absolute w-5 h-[2px] transition-all duration-300"></span>
+        <span class="hamburger-line hamburger-bot nav-link bg-cream block absolute w-5 h-[2px] transition-all duration-300 translate-y-1.5"></span>
+      </button>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div id="mobile-menu" class="md:hidden hidden mt-4 pb-4 px-3">
+      <div class="flex flex-col gap-3">
+        <a href="#features" class="mobile-link text-charcoal text-sm font-medium py-2">Features</a>
+        <a href="#philosophy" class="mobile-link text-charcoal text-sm font-medium py-2">Philosophy</a>
+        <a href="#protocol" class="mobile-link text-charcoal text-sm font-medium py-2">Process</a>
+        <a href="#pricing" class="mobile-link text-charcoal text-sm font-medium py-2">Pricing</a>
+        <a href="#pricing" class="bg-clay text-cream text-sm font-semibold px-5 py-3 rounded-full text-center mt-2">Book a Consultation</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ============================================ -->
+  <!-- HERO — "The Opening Shot" -->
+  <!-- ============================================ -->
+  <section id="hero" class="relative h-[100dvh] flex items-end overflow-hidden">
+    <!-- Background Image -->
+    <div class="absolute inset-0">
+      <img
+        src="https://images.unsplash.com/photo-1518531933037-91b2f5f229cc?w=1920&q=80&auto=format&fit=crop"
+        alt="Dark forest canopy"
+        class="w-full h-full object-cover"
+      >
+      <!-- Gradient Overlay -->
+      <div class="absolute inset-0 bg-gradient-to-t from-charcoal via-charcoal/70 to-charcoal/30"></div>
+    </div>
+
+    <!-- Hero Content -->
+    <div class="relative z-10 w-full max-w-7xl mx-auto px-6 md:px-12 pb-20 md:pb-28">
+      <div class="max-w-4xl">
+        <p data-hero-animate class="font-mono text-cream/50 text-xs md:text-sm tracking-[0.2em] uppercase mb-6">Precision Digital Experiences</p>
+        <h1 class="mb-8">
+          <span data-hero-animate class="block font-outfit font-bold text-cream text-4xl md:text-6xl lg:text-7xl tracking-tight leading-[1.05]">Design is the</span>
+          <span data-hero-animate class="block font-drama italic text-clay text-7xl md:text-[10rem] lg:text-[13rem] leading-[0.85] -ml-1 md:-ml-2">Instrument.</span>
+        </h1>
+        <p data-hero-animate class="text-cream/60 text-base md:text-lg max-w-lg leading-relaxed mb-10 font-heading font-normal">
+          We engineer digital experiences at the intersection of craft and technology — where every pixel is intentional and every interaction tells a story.
+        </p>
+        <a data-hero-animate href="#pricing" class="inline-flex items-center gap-3 bg-clay text-cream font-semibold px-8 py-4 rounded-full overflow-hidden relative group transition-transform duration-300 hover:scale-[1.03]" style="transition-timing-function: cubic-bezier(0.25, 0.46, 0.45, 0.94);">
+          <span class="relative z-10">Book a Consultation</span>
+          <svg class="relative z-10 w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
+          </svg>
+          <span class="absolute inset-0 bg-charcoal translate-y-full group-hover:translate-y-0 transition-transform duration-500 ease-out"></span>
+        </a>
+      </div>
+    </div>
+
+    <!-- Scroll Indicator -->
+    <div data-hero-animate class="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2">
+      <span class="text-cream/30 text-[10px] font-mono tracking-[0.3em] uppercase">Scroll</span>
+      <div class="w-px h-8 bg-cream/20 relative overflow-hidden">
+        <div class="scroll-line w-full h-3 bg-clay absolute top-0"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================ -->
+  <!-- FEATURES — "Interactive Functional Artifacts" -->
+  <!-- ============================================ -->
+  <section id="features" class="py-24 md:py-36 px-6 md:px-12">
+    <div class="max-w-7xl mx-auto">
+      <!-- Section Header -->
+      <div class="mb-16 md:mb-24" data-feature-header>
+        <span class="font-mono text-moss/50 text-xs tracking-[0.2em] uppercase">What We Do</span>
+        <h2 class="font-outfit font-bold text-charcoal text-3xl md:text-5xl tracking-tight mt-4 max-w-2xl">Craft that performs.<br><span class="text-clay font-drama italic text-4xl md:text-6xl">By design.</span></h2>
+      </div>
+
+      <!-- Cards Grid -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+
+        <!-- Card 1 — "Diagnostic Shuffler" — Pixel-Perfect Craft -->
+        <div class="feature-card bg-cream border border-charcoal/10 rounded-[2rem] p-8 shadow-sm" data-feature-card>
+          <div class="flex items-center gap-2 mb-2">
+            <div class="w-2 h-2 rounded-full bg-clay"></div>
+            <span class="font-mono text-[11px] text-moss/60 tracking-wider uppercase">Precision Design</span>
+          </div>
+          <h3 class="font-outfit font-bold text-xl text-charcoal tracking-tight mb-2">Pixel-Perfect Craft</h3>
+          <p class="text-charcoal/50 text-sm leading-relaxed mb-8">Every element measured, every proportion considered. Design systems that scale without compromise.</p>
+
+          <!-- Shuffler Container -->
+          <div id="shuffler" class="relative h-40 w-full">
+            <div class="shuffler-card absolute w-[85%] left-1/2 -translate-x-1/2 bg-white border border-charcoal/10 rounded-2xl p-4 shadow-md transition-all duration-500" style="transition-timing-function: cubic-bezier(0.34, 1.56, 0.64, 1);">
+              <div class="flex items-center gap-3">
+                <div class="w-8 h-8 rounded-xl bg-moss/10 flex items-center justify-center">
+                  <svg class="w-4 h-4 text-moss" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 5a1 1 0 011-1h14a1 1 0 011 1v2a1 1 0 01-1 1H5a1 1 0 01-1-1V5zM4 13a1 1 0 011-1h6a1 1 0 011 1v6a1 1 0 01-1 1H5a1 1 0 01-1-1v-6z"/></svg>
+                </div>
+                <div>
+                  <span class="block font-heading font-semibold text-sm text-charcoal">Layout Systems</span>
+                  <span class="block font-mono text-[10px] text-charcoal/40">Grid &middot; Spacing &middot; Rhythm</span>
+                </div>
+              </div>
+            </div>
+            <div class="shuffler-card absolute w-[85%] left-1/2 -translate-x-1/2 bg-white border border-charcoal/10 rounded-2xl p-4 shadow-md transition-all duration-500" style="transition-timing-function: cubic-bezier(0.34, 1.56, 0.64, 1);">
+              <div class="flex items-center gap-3">
+                <div class="w-8 h-8 rounded-xl bg-clay/10 flex items-center justify-center">
+                  <svg class="w-4 h-4 text-clay" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01"/></svg>
+                </div>
+                <div>
+                  <span class="block font-heading font-semibold text-sm text-charcoal">Color Theory</span>
+                  <span class="block font-mono text-[10px] text-charcoal/40">Palette &middot; Contrast &middot; Harmony</span>
+                </div>
+              </div>
+            </div>
+            <div class="shuffler-card absolute w-[85%] left-1/2 -translate-x-1/2 bg-white border border-charcoal/10 rounded-2xl p-4 shadow-md transition-all duration-500" style="transition-timing-function: cubic-bezier(0.34, 1.56, 0.64, 1);">
+              <div class="flex items-center gap-3">
+                <div class="w-8 h-8 rounded-xl bg-charcoal/10 flex items-center justify-center">
+                  <svg class="w-4 h-4 text-charcoal" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 10h18M3 14h18m-9-4v8m-7 0h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+                </div>
+                <div>
+                  <span class="block font-heading font-semibold text-sm text-charcoal">Type Hierarchy</span>
+                  <span class="block font-mono text-[10px] text-charcoal/40">Scale &middot; Weight &middot; Measure</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 2 — "Telemetry Typewriter" — Seamless Interactions -->
+        <div class="feature-card bg-cream border border-charcoal/10 rounded-[2rem] p-8 shadow-sm" data-feature-card>
+          <div class="flex items-center gap-2 mb-2">
+            <div class="w-2 h-2 rounded-full bg-moss animate-pulse"></div>
+            <span class="font-mono text-[11px] text-moss/60 tracking-wider uppercase">Live Feed</span>
+          </div>
+          <h3 class="font-outfit font-bold text-xl text-charcoal tracking-tight mb-2">Seamless Interactions</h3>
+          <p class="text-charcoal/50 text-sm leading-relaxed mb-8">Motion that communicates. Transitions that guide. Interfaces that feel alive without overwhelming.</p>
+
+          <!-- Typewriter Container -->
+          <div class="bg-charcoal rounded-2xl p-5 h-40 overflow-hidden relative">
+            <div class="flex items-center gap-1.5 mb-3">
+              <div class="w-2.5 h-2.5 rounded-full bg-clay/60"></div>
+              <div class="w-2.5 h-2.5 rounded-full bg-moss/40"></div>
+              <div class="w-2.5 h-2.5 rounded-full bg-cream/20"></div>
+            </div>
+            <div id="typewriter-feed" class="font-mono text-[11px] leading-relaxed text-cream/70 space-y-1">
+            </div>
+            <span id="typewriter-cursor" class="inline-block w-[6px] h-[14px] bg-clay ml-0.5 align-middle"></span>
+          </div>
+        </div>
+
+        <!-- Card 3 — "Cursor Protocol Scheduler" — Strategic Storytelling -->
+        <div class="feature-card bg-cream border border-charcoal/10 rounded-[2rem] p-8 shadow-sm" data-feature-card>
+          <div class="flex items-center gap-2 mb-2">
+            <div class="w-2 h-2 rounded-full bg-moss"></div>
+            <span class="font-mono text-[11px] text-moss/60 tracking-wider uppercase">Automated Workflow</span>
+          </div>
+          <h3 class="font-outfit font-bold text-xl text-charcoal tracking-tight mb-2">Strategic Storytelling</h3>
+          <p class="text-charcoal/50 text-sm leading-relaxed mb-8">Narratives woven into every user journey. Each touchpoint designed to build understanding and trust.</p>
+
+          <!-- Scheduler Container -->
+          <div class="bg-white border border-charcoal/10 rounded-2xl p-5 relative overflow-hidden">
+            <div class="flex items-center justify-between mb-4">
+              <span class="font-heading font-semibold text-xs text-charcoal">Content Calendar</span>
+              <button id="scheduler-save" class="font-mono text-[10px] text-charcoal/40 bg-charcoal/5 px-3 py-1 rounded-lg transition-all duration-200">Save</button>
+            </div>
+            <div id="scheduler-grid" class="grid grid-cols-7 gap-1.5">
+              <span class="font-mono text-[9px] text-charcoal/30 text-center pb-1">S</span>
+              <span class="font-mono text-[9px] text-charcoal/30 text-center pb-1">M</span>
+              <span class="font-mono text-[9px] text-charcoal/30 text-center pb-1">T</span>
+              <span class="font-mono text-[9px] text-charcoal/30 text-center pb-1">W</span>
+              <span class="font-mono text-[9px] text-charcoal/30 text-center pb-1">T</span>
+              <span class="font-mono text-[9px] text-charcoal/30 text-center pb-1">F</span>
+              <span class="font-mono text-[9px] text-charcoal/30 text-center pb-1">S</span>
+              <div class="scheduler-day aspect-square rounded-lg bg-charcoal/[0.03] border border-transparent transition-all duration-200 flex items-center justify-center">
+                <span class="font-mono text-[10px] text-charcoal/30">1</span>
+              </div>
+              <div class="scheduler-day aspect-square rounded-lg bg-charcoal/[0.03] border border-transparent transition-all duration-200 flex items-center justify-center">
+                <span class="font-mono text-[10px] text-charcoal/30">2</span>
+              </div>
+              <div class="scheduler-day aspect-square rounded-lg bg-charcoal/[0.03] border border-transparent transition-all duration-200 flex items-center justify-center">
+                <span class="font-mono text-[10px] text-charcoal/30">3</span>
+              </div>
+              <div class="scheduler-day aspect-square rounded-lg bg-charcoal/[0.03] border border-transparent transition-all duration-200 flex items-center justify-center">
+                <span class="font-mono text-[10px] text-charcoal/30">4</span>
+              </div>
+              <div class="scheduler-day aspect-square rounded-lg bg-charcoal/[0.03] border border-transparent transition-all duration-200 flex items-center justify-center">
+                <span class="font-mono text-[10px] text-charcoal/30">5</span>
+              </div>
+              <div class="scheduler-day aspect-square rounded-lg bg-charcoal/[0.03] border border-transparent transition-all duration-200 flex items-center justify-center">
+                <span class="font-mono text-[10px] text-charcoal/30">6</span>
+              </div>
+              <div class="scheduler-day aspect-square rounded-lg bg-charcoal/[0.03] border border-transparent transition-all duration-200 flex items-center justify-center">
+                <span class="font-mono text-[10px] text-charcoal/30">7</span>
+              </div>
+            </div>
+            <!-- Animated SVG Cursor -->
+            <svg id="scheduler-cursor" class="absolute pointer-events-none opacity-0" width="20" height="20" viewBox="0 0 24 24" fill="none">
+              <path d="M5 3l14 8-6 2-3 7L5 3z" fill="#CC5833" stroke="#CC5833" stroke-width="1"/>
+            </svg>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================ -->
+  <!-- PHILOSOPHY — "The Manifesto" -->
+  <!-- ============================================ -->
+  <section id="philosophy" class="relative py-32 md:py-48 px-6 md:px-12 bg-charcoal overflow-hidden">
+    <!-- Parallax Background Texture -->
+    <div id="philosophy-bg" class="absolute inset-0">
+      <img
+        src="https://images.unsplash.com/photo-1470058869958-2a77ade41c02?w=1920&q=80&auto=format&fit=crop"
+        alt="Organic fern texture"
+        class="w-full h-[120%] object-cover opacity-[0.08]"
+      >
+    </div>
+
+    <div class="relative z-10 max-w-5xl mx-auto">
+      <span class="font-mono text-cream/30 text-xs tracking-[0.2em] uppercase block mb-12">Our Philosophy</span>
+
+      <div id="philosophy-text" class="space-y-8">
+        <p class="philosophy-line text-cream/40 font-heading text-lg md:text-2xl leading-relaxed">
+          Most digital agencies focus on: shipping fast, stacking templates, and billing hours.
+        </p>
+        <p class="philosophy-line text-cream font-heading text-2xl md:text-4xl lg:text-5xl leading-tight font-bold tracking-tight">
+          We focus on: building <span class="font-drama italic text-clay" data-philosophy-keep>instruments</span> that outlast the trends they were born in.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================ -->
+  <!-- PROTOCOL — "Sticky Stacking Archive" -->
+  <!-- ============================================ -->
+  <section id="protocol" class="py-24 md:py-36 px-6 md:px-12">
+    <div class="max-w-7xl mx-auto">
+      <div class="mb-16 md:mb-24">
+        <span class="font-mono text-moss/50 text-xs tracking-[0.2em] uppercase">How We Work</span>
+        <h2 class="font-outfit font-bold text-charcoal text-3xl md:text-5xl tracking-tight mt-4">The Protocol</h2>
+      </div>
+
+      <div id="protocol-stack" class="relative">
+
+        <!-- Protocol Card 1 -->
+        <div class="protocol-card min-h-[70vh] md:min-h-[80vh] rounded-[2rem] bg-moss text-cream p-10 md:p-16 flex flex-col justify-between relative overflow-hidden">
+          <!-- Rotating Geometric -->
+          <svg id="geo-helix" class="absolute top-1/2 right-10 md:right-20 -translate-y-1/2 w-48 h-48 md:w-72 md:h-72 opacity-10" viewBox="0 0 200 200">
+            <circle cx="100" cy="100" r="80" fill="none" stroke="currentColor" stroke-width="0.5"/>
+            <circle cx="100" cy="100" r="60" fill="none" stroke="currentColor" stroke-width="0.5"/>
+            <circle cx="100" cy="100" r="40" fill="none" stroke="currentColor" stroke-width="0.5"/>
+            <circle cx="100" cy="100" r="20" fill="none" stroke="currentColor" stroke-width="0.5"/>
+            <line x1="100" y1="0" x2="100" y2="200" stroke="currentColor" stroke-width="0.3"/>
+            <line x1="0" y1="100" x2="200" y2="100" stroke="currentColor" stroke-width="0.3"/>
+            <line x1="29" y1="29" x2="171" y2="171" stroke="currentColor" stroke-width="0.3"/>
+            <line x1="171" y1="29" x2="29" y2="171" stroke="currentColor" stroke-width="0.3"/>
+          </svg>
+          <div>
+            <span class="font-mono text-cream/40 text-sm">01</span>
+            <h3 class="font-outfit font-bold text-3xl md:text-5xl tracking-tight mt-3 mb-4">Discovery &amp; Audit</h3>
+            <p class="text-cream/60 text-base md:text-lg max-w-md leading-relaxed">We map your digital landscape — existing systems, user behaviors, brand architecture — to find the leverage points that matter.</p>
+          </div>
+          <div class="flex items-center gap-3 mt-8">
+            <div class="w-1.5 h-1.5 rounded-full bg-clay"></div>
+            <span class="font-mono text-cream/40 text-xs tracking-wider">RESEARCH &middot; ANALYSIS &middot; STRATEGY</span>
+          </div>
+        </div>
+
+        <!-- Protocol Card 2 -->
+        <div class="protocol-card min-h-[70vh] md:min-h-[80vh] rounded-[2rem] bg-charcoal text-cream p-10 md:p-16 flex flex-col justify-between relative overflow-hidden">
+          <!-- Scanning Laser Line -->
+          <div class="absolute inset-0 overflow-hidden pointer-events-none">
+            <div id="laser-grid" class="absolute inset-0 opacity-[0.06]">
+              <!-- Grid dots generated by CSS -->
+            </div>
+            <div id="laser-line" class="absolute top-0 left-0 w-full h-px bg-clay opacity-30"></div>
+          </div>
+          <div class="relative z-10">
+            <span class="font-mono text-cream/40 text-sm">02</span>
+            <h3 class="font-outfit font-bold text-3xl md:text-5xl tracking-tight mt-3 mb-4">Design &amp; Engineer</h3>
+            <p class="text-cream/60 text-base md:text-lg max-w-md leading-relaxed">High-fidelity prototypes that blur the line between mockup and product. We design in the medium, not around it.</p>
+          </div>
+          <div class="relative z-10 flex items-center gap-3 mt-8">
+            <div class="w-1.5 h-1.5 rounded-full bg-clay"></div>
+            <span class="font-mono text-cream/40 text-xs tracking-wider">PROTOTYPE &middot; ITERATE &middot; REFINE</span>
+          </div>
+        </div>
+
+        <!-- Protocol Card 3 -->
+        <div class="protocol-card min-h-[70vh] md:min-h-[80vh] rounded-[2rem] bg-moss/90 text-cream p-10 md:p-16 flex flex-col justify-between relative overflow-hidden">
+          <!-- Pulsing Waveform -->
+          <svg id="ekg-wave" class="absolute bottom-20 left-0 w-full h-24 opacity-20" viewBox="0 0 800 100" preserveAspectRatio="none">
+            <path id="ekg-path" d="M0,50 L100,50 L120,50 L140,20 L160,80 L180,10 L200,90 L220,50 L300,50 L400,50 L420,50 L440,25 L460,75 L480,15 L500,85 L520,50 L600,50 L700,50 L720,50 L740,30 L760,70 L780,20 L800,50" fill="none" stroke="#CC5833" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <div class="relative z-10">
+            <span class="font-mono text-cream/40 text-sm">03</span>
+            <h3 class="font-outfit font-bold text-3xl md:text-5xl tracking-tight mt-3 mb-4">Launch &amp; Evolve</h3>
+            <p class="text-cream/60 text-base md:text-lg max-w-md leading-relaxed">Deployment is the beginning. We monitor, measure, and refine — turning your product into a living system that improves with every interaction.</p>
+          </div>
+          <div class="relative z-10 flex items-center gap-3 mt-8">
+            <div class="w-1.5 h-1.5 rounded-full bg-clay"></div>
+            <span class="font-mono text-cream/40 text-xs tracking-wider">DEPLOY &middot; MONITOR &middot; OPTIMIZE</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================ -->
+  <!-- PRICING / GET STARTED -->
+  <!-- ============================================ -->
+  <section id="pricing" class="py-24 md:py-36 px-6 md:px-12">
+    <div class="max-w-7xl mx-auto">
+      <div class="text-center mb-16 md:mb-24">
+        <span class="font-mono text-moss/50 text-xs tracking-[0.2em] uppercase">Engagement</span>
+        <h2 class="font-outfit font-bold text-charcoal text-3xl md:text-5xl tracking-tight mt-4">Choose your path</h2>
+        <p class="text-charcoal/50 text-base mt-4 max-w-lg mx-auto">Every engagement starts with a conversation. Select the scope that fits your ambition.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-5xl mx-auto">
+
+        <!-- Tier 1 — Essential -->
+        <div class="pricing-card bg-cream border border-charcoal/10 rounded-[2rem] p-8 flex flex-col" data-pricing-card>
+          <span class="font-mono text-moss/50 text-[10px] tracking-[0.2em] uppercase">Essential</span>
+          <h3 class="font-outfit font-bold text-2xl text-charcoal tracking-tight mt-3">Foundation</h3>
+          <p class="text-charcoal/40 text-sm mt-2 mb-6 leading-relaxed">A single, cinematic landing page — designed and engineered to perform.</p>
+          <div class="mt-auto">
+            <div class="border-t border-charcoal/10 pt-6 mb-6">
+              <div class="space-y-3">
+                <div class="flex items-center gap-2">
+                  <svg class="w-4 h-4 text-moss" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                  <span class="text-charcoal/60 text-sm">1 Landing Page</span>
+                </div>
+                <div class="flex items-center gap-2">
+                  <svg class="w-4 h-4 text-moss" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                  <span class="text-charcoal/60 text-sm">GSAP Animations</span>
+                </div>
+                <div class="flex items-center gap-2">
+                  <svg class="w-4 h-4 text-moss" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                  <span class="text-charcoal/60 text-sm">Responsive Design</span>
+                </div>
+              </div>
+            </div>
+            <a href="#" class="block text-center bg-charcoal/5 text-charcoal font-semibold text-sm px-6 py-3.5 rounded-full overflow-hidden relative group transition-transform duration-300 hover:scale-[1.03]" style="transition-timing-function: cubic-bezier(0.25, 0.46, 0.45, 0.94);">
+              <span class="relative z-10">Get Started</span>
+              <span class="absolute inset-0 bg-charcoal translate-y-full group-hover:translate-y-0 transition-transform duration-500 ease-out"></span>
+              <span class="absolute inset-0 flex items-center justify-center text-cream opacity-0 group-hover:opacity-100 transition-opacity duration-500 delay-100 font-semibold text-sm z-20">Get Started</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Tier 2 — Performance (Featured) -->
+        <div class="pricing-card bg-moss text-cream rounded-[2rem] p-8 flex flex-col ring-2 ring-clay/30 scale-[1.02]" data-pricing-card>
+          <div class="flex items-center justify-between">
+            <span class="font-mono text-cream/40 text-[10px] tracking-[0.2em] uppercase">Performance</span>
+            <span class="font-mono text-[10px] bg-clay/20 text-clay px-3 py-1 rounded-full tracking-wider">POPULAR</span>
+          </div>
+          <h3 class="font-outfit font-bold text-2xl text-cream tracking-tight mt-3">Studio</h3>
+          <p class="text-cream/50 text-sm mt-2 mb-6 leading-relaxed">A complete digital presence — multi-page, animated, and built to convert.</p>
+          <div class="mt-auto">
+            <div class="border-t border-cream/10 pt-6 mb-6">
+              <div class="space-y-3">
+                <div class="flex items-center gap-2">
+                  <svg class="w-4 h-4 text-clay" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                  <span class="text-cream/70 text-sm">Up to 5 Pages</span>
+                </div>
+                <div class="flex items-center gap-2">
+                  <svg class="w-4 h-4 text-clay" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                  <span class="text-cream/70 text-sm">Custom Animations</span>
+                </div>
+                <div class="flex items-center gap-2">
+                  <svg class="w-4 h-4 text-clay" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                  <span class="text-cream/70 text-sm">CMS Integration</span>
+                </div>
+                <div class="flex items-center gap-2">
+                  <svg class="w-4 h-4 text-clay" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                  <span class="text-cream/70 text-sm">3 Revision Rounds</span>
+                </div>
+              </div>
+            </div>
+            <a href="#" class="block text-center bg-clay text-cream font-semibold text-sm px-6 py-3.5 rounded-full overflow-hidden relative group transition-transform duration-300 hover:scale-[1.03]" style="transition-timing-function: cubic-bezier(0.25, 0.46, 0.45, 0.94);">
+              <span class="relative z-10">Book a Consultation</span>
+              <span class="absolute inset-0 bg-cream translate-y-full group-hover:translate-y-0 transition-transform duration-500 ease-out"></span>
+              <span class="absolute inset-0 flex items-center justify-center text-charcoal opacity-0 group-hover:opacity-100 transition-opacity duration-500 delay-100 font-semibold text-sm z-20">Book a Consultation</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Tier 3 — Enterprise -->
+        <div class="pricing-card bg-cream border border-charcoal/10 rounded-[2rem] p-8 flex flex-col" data-pricing-card>
+          <span class="font-mono text-moss/50 text-[10px] tracking-[0.2em] uppercase">Enterprise</span>
+          <h3 class="font-outfit font-bold text-2xl text-charcoal tracking-tight mt-3">Retainer</h3>
+          <p class="text-charcoal/40 text-sm mt-2 mb-6 leading-relaxed">Ongoing design & engineering partnership. Your dedicated creative technology team.</p>
+          <div class="mt-auto">
+            <div class="border-t border-charcoal/10 pt-6 mb-6">
+              <div class="space-y-3">
+                <div class="flex items-center gap-2">
+                  <svg class="w-4 h-4 text-moss" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                  <span class="text-charcoal/60 text-sm">Unlimited Pages</span>
+                </div>
+                <div class="flex items-center gap-2">
+                  <svg class="w-4 h-4 text-moss" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                  <span class="text-charcoal/60 text-sm">Priority Support</span>
+                </div>
+                <div class="flex items-center gap-2">
+                  <svg class="w-4 h-4 text-moss" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                  <span class="text-charcoal/60 text-sm">Quarterly Strategy</span>
+                </div>
+                <div class="flex items-center gap-2">
+                  <svg class="w-4 h-4 text-moss" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                  <span class="text-charcoal/60 text-sm">Performance Analytics</span>
+                </div>
+              </div>
+            </div>
+            <a href="#" class="block text-center bg-charcoal/5 text-charcoal font-semibold text-sm px-6 py-3.5 rounded-full overflow-hidden relative group transition-transform duration-300 hover:scale-[1.03]" style="transition-timing-function: cubic-bezier(0.25, 0.46, 0.45, 0.94);">
+              <span class="relative z-10">Contact Us</span>
+              <span class="absolute inset-0 bg-charcoal translate-y-full group-hover:translate-y-0 transition-transform duration-500 ease-out"></span>
+              <span class="absolute inset-0 flex items-center justify-center text-cream opacity-0 group-hover:opacity-100 transition-opacity duration-500 delay-100 font-semibold text-sm z-20">Contact Us</span>
+            </a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================ -->
+  <!-- FOOTER -->
+  <!-- ============================================ -->
+  <footer class="bg-charcoal rounded-t-[4rem] px-6 md:px-12 pt-16 md:pt-24 pb-8">
+    <div class="max-w-7xl mx-auto">
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-12 mb-16">
+        <!-- Brand -->
+        <div class="md:col-span-2">
+          <span class="font-outfit font-bold text-cream text-2xl tracking-tight">Forma</span>
+          <p class="text-cream/40 text-sm mt-3 max-w-sm leading-relaxed">Precision digital experiences engineered at the intersection of craft and technology.</p>
+        </div>
+        <!-- Nav -->
+        <div>
+          <span class="font-mono text-cream/30 text-[10px] tracking-[0.2em] uppercase block mb-4">Navigate</span>
+          <div class="flex flex-col gap-2.5">
+            <a href="#features" class="text-cream/50 text-sm hover:text-cream transition-colors duration-300 hover:-translate-y-px">Features</a>
+            <a href="#philosophy" class="text-cream/50 text-sm hover:text-cream transition-colors duration-300 hover:-translate-y-px">Philosophy</a>
+            <a href="#protocol" class="text-cream/50 text-sm hover:text-cream transition-colors duration-300 hover:-translate-y-px">Process</a>
+            <a href="#pricing" class="text-cream/50 text-sm hover:text-cream transition-colors duration-300 hover:-translate-y-px">Pricing</a>
+          </div>
+        </div>
+        <!-- Legal -->
+        <div>
+          <span class="font-mono text-cream/30 text-[10px] tracking-[0.2em] uppercase block mb-4">Legal</span>
+          <div class="flex flex-col gap-2.5">
+            <a href="#" class="text-cream/50 text-sm hover:text-cream transition-colors duration-300 hover:-translate-y-px">Privacy Policy</a>
+            <a href="#" class="text-cream/50 text-sm hover:text-cream transition-colors duration-300 hover:-translate-y-px">Terms of Service</a>
+            <a href="#" class="text-cream/50 text-sm hover:text-cream transition-colors duration-300 hover:-translate-y-px">Cookie Policy</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom Bar -->
+      <div class="border-t border-cream/10 pt-8 flex flex-col md:flex-row items-center justify-between gap-4">
+        <span class="text-cream/30 text-xs font-mono">&copy; 2026 Forma. All rights reserved.</span>
+        <div class="flex items-center gap-2">
+          <div class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></div>
+          <span class="font-mono text-cream/40 text-[11px] tracking-wider">System Operational</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="script.js"></script>
+</body>
+</html>
